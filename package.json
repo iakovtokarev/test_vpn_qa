@@ -1,0 +1,18 @@
+{
+  "name": "mxp-demo-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "E2E tests: demo request registration flow (Playwright + TypeScript)",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
