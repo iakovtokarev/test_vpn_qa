@@ -14,13 +14,12 @@ export class CompanyDetailsPage {
 
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { name: 'Tell Us About Your Company' });
-    this.companyName = page.getByPlaceholder('Enter your company name');
-    this.companySize = page.getByRole('combobox', { name: /Company Size/i })
-      .or(page.getByRole('button', { name: /Select company size/i }));
-    this.legalAddress = page.getByPlaceholder('Enter your legal address');
-    this.taxId = page.getByPlaceholder('Enter your Tax ID');
-    this.role = page.getByPlaceholder('Enter your role');
-    this.message = page.locator('textarea');
+        this.companyName = page.getByRole('textbox', { name: 'Company Name' });
+    this.companySize = page.getByRole('combobox', { name: 'Company Size' });
+    this.legalAddress = page.getByRole('textbox', { name: 'Legal Address' });
+    this.taxId = page.getByRole('textbox', { name: 'Tax ID' });
+    this.role = page.getByRole('textbox', { name: 'Your Role' });
+    this.message = page.getByRole('textbox', { name: 'Message' });
     this.requestDemoButton = page.getByRole('button', { name: 'Request a Demo' });
   }
 

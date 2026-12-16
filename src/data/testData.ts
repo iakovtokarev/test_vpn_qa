@@ -21,7 +21,7 @@ export const owner: Owner = {
 export const company: Company = {
   name: `QA Test Company ${stamp}`,
   legalAddress: 'Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai',
-  taxId: '123456789',
+  taxId: String(Math.floor(100000000 + Math.random() * 900000000)),
   role: 'CTO',
   message: 'Automated test request. Please ignore.',
 };
