@@ -12,9 +12,9 @@ export class ContactDetailsPage {
 
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { name: 'Share Your Contact Details' });
-    this.fullName = page.locator('input[name="name"]');
-    this.email = page.locator('input[name="email"]');
-    this.phone = page.locator('input[name="tel"]');
+    this.fullName = page.getByRole('textbox', { name: 'Full Name' });
+    this.email = page.getByRole('textbox', { name: 'Business Email' });
+    this.phone = page.getByRole('textbox', { name: 'Phone Number' });
     this.consent = page.getByRole('checkbox', { name: /I agree to the processing/i });
     this.continueButton = page.getByRole('button', { name: 'Continue' });
   }
