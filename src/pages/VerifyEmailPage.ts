@@ -1,12 +1,14 @@
 import { Page, Locator, expect } from '@playwright/test';
 
-/** Step 2: "Verify Your Email" (6 single-digit boxes) */
+/** Step 2: "Verify Your Email" (6 boxes, one digit each) */
 export class VerifyEmailPage {
   readonly heading: Locator;
+  readonly otpBoxes: Locator;
   readonly verifyButton: Locator;
 
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { name: 'Verify Your Email' });
+    this.otpBoxes = page.locator('input[inputmode="numeric"], input[maxlength="1"]');
     this.verifyButton = page.getByRole('button', { name: /Verify & Continue/i });
   }
 
@@ -16,14 +18,8 @@ export class VerifyEmailPage {
   }
 
   async enterOtp(code: string) {
-    const boxes = this.page.locator('input[inputmode="numeric"], input[maxlength="1"]');
-    if ((await boxes.count()) >= 6) {
-      // one digit per box
-      for (let i = 0; i < 6; i++) await boxes.nth(i).fill(code[i]);
-    } else {
-      // single input or auto-advancing boxes
-      await this.page.locator('input').first().click();
-      await this.page.keyboard.type(code);
+    for (const [index, digit] of [...code].entries()) {
+      await this.otpBoxes.nth(index).fill(digit);
     }
   }
 

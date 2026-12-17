@@ -25,13 +25,9 @@ export class ContactDetailsPage {
     await expect(this.heading).toBeVisible();
   }
 
-  private async rejectCookiesIfShown() {
-    const reject = this.page.getByRole('button', { name: 'Reject All' }).first();
-    try {
-      await reject.click({ timeout: 4_000 });
-    } catch {
-      /* banner not shown */
-    }
+    private async rejectCookiesIfShown() {
+    // the cookie banner does not always appear, so a missing button is fine
+    await this.page.getByRole('button', { name: 'Reject All' }).click({ timeout: 4_000 }).catch(() => {});
   }
 
   async fill(owner: Owner, email: string) {
